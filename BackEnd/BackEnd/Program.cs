@@ -7,6 +7,8 @@ namespace BackEnd
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // ghi log vào file
+            builder.Logging.AddFile("Logs/api-{Date}.txt");
             // Add services to the container.
 
             builder.Services.AddControllers();

@@ -1,8 +1,11 @@
-﻿namespace BackEnd.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace BackEnd.Models
 {
     public class Product
     {
         public int Id { get; set; }
+        [Required]
         public string Sku { get; set; }
         public float Price { get; set; }
         public float? DiscountPrice { get; set; }
