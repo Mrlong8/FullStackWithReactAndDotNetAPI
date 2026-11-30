@@ -1,25 +1,34 @@
-﻿using BackEnd.Filters;
+﻿using BackEnd.Extensions;
+using BackEnd.Filters;
 using BackEnd.Models;
 using BackEnd.Models.Dtos;
+using BackEnd.Resources;
 using Dapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Localization;
 using System.Data;
+using System.Globalization;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace BackEnd.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/{culture}/[controller]")]
     [ApiController]
+    [MiddlewareFilter(typeof(LocalizationPipeline))]
     public class ProductController : ControllerBase
     {
         private readonly string _connectionString;
         private readonly ILogger<ProductController> _logger;
-        public ProductController(IConfiguration configuration, ILogger<ProductController> logger    )
+        private readonly IStringLocalizer<ProductController> _localizer;
+        private readonly LocService _locService;
+        public ProductController(IConfiguration configuration, ILogger<ProductController> logger , IStringLocalizer<ProductController> localizer, LocService locService)
         {
             _connectionString = configuration.GetConnectionString("DbConnectionString");
             _logger = logger;
+            _localizer = localizer;
+            _locService = locService;
         }
 
         // GET: api/<ProductController>
@@ -27,14 +36,22 @@ namespace BackEnd.Controllers
         public async Task<IEnumerable<Product>> Get()
         {
             //throw new Exception("test");
-            _logger.LogTrace("This is a trace log message.");
+            //_logger.LogTrace("This is a trace log message.");
+            var culture = CultureInfo.CurrentCulture.Name;
+            //string text = _localizer["Test"];
+            //string text2 = _locService.GetLocalizedHtmlString("FogotPassword").Value;
+
+
+
             using (var conn = new SqlConnection(_connectionString))
             {
                 if (conn.State == ConnectionState.Closed)
                 {
                     conn.Open();
                 }
-                var rs = await conn.QueryAsync<Product>("Get_Product_All", null,null,null,CommandType.StoredProcedure);
+                var prams = new DynamicParameters();
+                prams.Add("@language", culture);
+                var rs = await conn.QueryAsync<Product>("Get_Product_All", prams, null,null,CommandType.StoredProcedure);
                 return rs;
             }
         }

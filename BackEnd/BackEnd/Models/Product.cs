@@ -5,7 +5,7 @@ namespace BackEnd.Models
     public class Product
     {
         public int Id { get; set; }
-        [Required]
+        [Required(ErrorMessage = "SkuRequiredErroMeg")]
         public string Sku { get; set; }
         public float Price { get; set; }
         public float? DiscountPrice { get; set; }
