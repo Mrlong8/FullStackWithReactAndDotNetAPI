@@ -9,6 +9,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Localization;
 using System.Data;
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -68,6 +69,8 @@ namespace BackEnd.Controllers
                 }
                 var prams = new DynamicParameters();
                 prams.Add("@id",id);
+                prams.Add("@language", CultureInfo.CurrentCulture.Name);
+
                 var rs = await conn.QueryAsync<Product>("Get_Product_ByID", prams, null, null, CommandType.StoredProcedure);
                 return rs.Single();
             }
@@ -92,6 +95,8 @@ namespace BackEnd.Controllers
                 prams.Add("@discountPrice", product.DiscountPrice);
                 prams.Add("@imageUrl", product.ImageUrl);
                 prams.Add("@isActive", product.IsActive);
+                prams.Add("@language", CultureInfo.CurrentCulture.Name);
+
                 prams.Add("@id", dbType: DbType.Int32, direction: ParameterDirection.Output);
                 var rs = await conn.ExecuteAsync("Create_Product", prams, null, null, CommandType.StoredProcedure);
                 int newID  = prams.Get<int>("@id");
@@ -123,7 +128,9 @@ namespace BackEnd.Controllers
                 prams.Add("@discountPrice", product.DiscountPrice);
                 prams.Add("@imageUrl", product.ImageUrl);
                 prams.Add("@isActive", product.IsActive);
-                 await conn.ExecuteAsync("Update_Product", prams, null, null, CommandType.StoredProcedure);
+                prams.Add("@language", CultureInfo.CurrentCulture.Name);
+
+                await conn.ExecuteAsync("Update_Product", prams, null, null, CommandType.StoredProcedure);
                 return Ok();
             }
         }
@@ -148,7 +155,7 @@ namespace BackEnd.Controllers
 
         // GET api/<ProductController>/5
         [HttpGet("pageging", Name = "GetPaging")]
-        public async Task<PageResult<Product>> GetPaging(string keyworrd,int categoryId,int pageIndex, int pageSize)
+        public async Task<PageResult<Product>> GetPaging(string? keyworrd,int categoryId,int pageIndex, int pageSize)
         {
             using (var conn = new SqlConnection(_connectionString))
             {
@@ -161,6 +168,7 @@ namespace BackEnd.Controllers
                 prams.Add("@categoryId", categoryId);
                 prams.Add("@pageIndex", pageIndex);
                 prams.Add("@pageSize", pageSize);
+                prams.Add("@language", CultureInfo.CurrentCulture.Name);
                 prams.Add("@totalRow", dbType: DbType.Int32, direction: ParameterDirection.Output);
                 var rs = await conn.QueryAsync<Product>("Get_Product_AllPaging", prams, null, null, CommandType.StoredProcedure);
 
