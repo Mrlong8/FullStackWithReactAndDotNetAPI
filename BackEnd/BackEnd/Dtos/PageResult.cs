@@ -1,4 +1,4 @@
-﻿namespace BackEnd.Models.Dtos
+﻿namespace BackEnd.Dtos
 {
     public class PageResult<T>
     {

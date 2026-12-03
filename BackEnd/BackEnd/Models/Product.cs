@@ -23,5 +23,7 @@ namespace BackEnd.Models
         public string SeoTitle { get; set; }
         public string CategoryIds { get; set; }
         public string  CategoryName { get; set; }
+        public string  FullName { get; set; }
+        public string  Adress { get; set; }
     }
 }

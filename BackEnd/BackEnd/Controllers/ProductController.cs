@@ -1,7 +1,7 @@
-﻿using BackEnd.Extensions;
+﻿using BackEnd.Dtos;
+using BackEnd.Extensions;
 using BackEnd.Filters;
 using BackEnd.Models;
-using BackEnd.Models.Dtos;
 using BackEnd.Resources;
 using Dapper;
 using Microsoft.AspNetCore.Mvc;
