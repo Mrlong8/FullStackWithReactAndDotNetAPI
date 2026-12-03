@@ -90,12 +90,20 @@ namespace BackEnd.Controllers
                     conn.Open();
                 }
                 var prams = new DynamicParameters();
+                prams.Add("@name", product.Name);    
+                prams.Add("@Content", product.Content);    
+                prams.Add("@Description", product.Description);    
+                prams.Add("@SeoAlias", product.SeoAlias);
+                prams.Add("@SeoDescription", product.SeoDescription);
+                prams.Add("@SeoKeyword", product.SeoKeyword);
+                prams.Add("@SeoTitle", product.SeoTitle);
                 prams.Add("@sku", product.Sku);
                 prams.Add("@price", product.Price);
                 prams.Add("@discountPrice", product.DiscountPrice);
                 prams.Add("@imageUrl", product.ImageUrl);
                 prams.Add("@isActive", product.IsActive);
                 prams.Add("@language", CultureInfo.CurrentCulture.Name);
+                prams.Add("@categoryIds", product.CategoryIds);
 
                 prams.Add("@id", dbType: DbType.Int32, direction: ParameterDirection.Output);
                 var rs = await conn.ExecuteAsync("Create_Product", prams, null, null, CommandType.StoredProcedure);
@@ -123,12 +131,20 @@ namespace BackEnd.Controllers
                 }
                 var prams = new DynamicParameters();
                 prams.Add("@id", id);
+                prams.Add("@name", product.Name);
+                prams.Add("@Content", product.Content);
+                prams.Add("@Description", product.Description);
+                prams.Add("@SeoAlias", product.SeoAlias);
+                prams.Add("@SeoDescription", product.SeoDescription);
+                prams.Add("@SeoKeyword", product.SeoKeyword);
+                prams.Add("@SeoTitle", product.SeoTitle);
                 prams.Add("@sku", product.Sku);
                 prams.Add("@price", product.Price);
                 prams.Add("@discountPrice", product.DiscountPrice);
                 prams.Add("@imageUrl", product.ImageUrl);
                 prams.Add("@isActive", product.IsActive);
                 prams.Add("@language", CultureInfo.CurrentCulture.Name);
+                prams.Add("@categoryIds", product.CategoryIds);
 
                 await conn.ExecuteAsync("Update_Product", prams, null, null, CommandType.StoredProcedure);
                 return Ok();
