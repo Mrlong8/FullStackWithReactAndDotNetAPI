@@ -1,5 +1,8 @@
 
+using BackEnd.Data;
+using BackEnd.Models;
 using BackEnd.Resources;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Localization.Routing;
 using Microsoft.Extensions.Localization;
@@ -49,6 +52,25 @@ namespace BackEnd
             // 3. Đăng ký dịch vụ LocService để tiêm (Inject) vào Controller
             builder.Services.AddSingleton<LocService>();
 
+            // Đăng ký Custom Store dùng Dapper cho Identity
+            builder.Services.AddTransient<IUserStore<AppUser>, UserStore>();
+            builder.Services.AddTransient<IRoleStore<AppRole>, RoleStore>();
+
+            // Đăng ký dịch vụ Identity Core
+            builder.Services.AddIdentity<AppUser, AppRole>()
+                .AddDefaultTokenProviders();
+
+            //2.Cấu hình quy tắc mật khẩu 
+            builder.Services.Configure<IdentityOptions>(opt =>
+            {
+                opt.Password.RequireDigit = true;
+                opt.Password.RequireLowercase = false;
+                opt.Password.RequireNonAlphanumeric = false;
+                opt.Password.RequireUppercase = false;
+                opt.Password.RequiredLength = 6;
+                opt.Password.RequiredUniqueChars = 1;
+            });
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -64,6 +86,7 @@ namespace BackEnd
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();// phần xác thực (Authentication) phải nằm trước phần phân quyền (Authorization)
             app.UseAuthorization();
 
 
