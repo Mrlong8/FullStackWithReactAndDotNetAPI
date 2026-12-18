@@ -1,0 +1,11 @@
+h1{
+padding: 24px 32px;
+  margin: 0 auto 20px;
+  max-width: 800px;
+  background: rgb(119, 255, 250);
+  color: #111827;
+  font-size: 2rem;
+  line-height: 1.4;
+  border-radius: 12px;
+  text-align: center;
+}
